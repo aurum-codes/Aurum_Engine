@@ -2,6 +2,9 @@
 
 Aurum Engine is a robust C++ Flight Booking and Management system designed with a focus on high-performance logic and clean Object-Oriented architecture. It provides a backend-ready framework for flight generation, ticket pricing, and passenger itinerary management.
 
+<img width="1880" height="859" alt="image" src="https://github.com/user-attachments/assets/106f0021-6267-48a4-baae-1a92ca917d2d" />
+
+
 ## 🚀 Features
 
 - **Dynamic Flight Generation:** Automated engine to create and manage flight routes and schedules.
