@@ -1,0 +1,154 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Aurum — Midnight Gold design system. All colors HSL. */
+
+@layer base {
+  :root {
+    /* Midnight Gold (single theme — luxury) */
+    --background: 0 0% 4%;
+    --foreground: 45 30% 92%;
+
+    --card: 0 0% 7%;
+    --card-foreground: 45 30% 92%;
+
+    --popover: 0 0% 6%;
+    --popover-foreground: 45 30% 92%;
+
+    /* Gold #D4AF37 */
+    --primary: 46 65% 52%;
+    --primary-foreground: 0 0% 6%;
+    --primary-glow: 46 80% 65%;
+
+    --secondary: 0 0% 10%;
+    --secondary-foreground: 45 30% 92%;
+
+    --muted: 0 0% 12%;
+    --muted-foreground: 45 10% 65%;
+
+    --accent: 46 65% 52%;
+    --accent-foreground: 0 0% 6%;
+
+    --destructive: 0 70% 50%;
+    --destructive-foreground: 45 30% 92%;
+
+    --border: 46 25% 20%;
+    --input: 0 0% 12%;
+    --ring: 46 65% 52%;
+
+    --radius: 1rem;
+
+    /* Aurum tokens */
+    --gold: 46 65% 52%;
+    --gold-soft: 46 50% 45%;
+    --gold-deep: 38 70% 35%;
+    --midnight: 0 0% 3%;
+    --midnight-2: 220 15% 6%;
+
+    --gradient-gold: linear-gradient(135deg, hsl(46 70% 60%), hsl(38 75% 42%));
+    --gradient-gold-soft: linear-gradient(135deg, hsl(46 65% 52% / 0.25), hsl(38 70% 35% / 0.05));
+    --gradient-midnight: radial-gradient(ellipse at top, hsl(220 20% 8%) 0%, hsl(0 0% 3%) 60%);
+    --gradient-shimmer: linear-gradient(
+      90deg,
+      hsl(0 0% 10% / 0) 0%,
+      hsl(46 65% 52% / 0.15) 50%,
+      hsl(0 0% 10% / 0) 100%
+    );
+
+    --shadow-gold: 0 10px 40px -10px hsl(46 65% 52% / 0.35);
+    --shadow-deep: 0 30px 80px -20px hsl(0 0% 0% / 0.8);
+    --shadow-glass: inset 0 1px 0 0 hsl(46 50% 60% / 0.1), 0 20px 60px -20px hsl(0 0% 0% / 0.6);
+
+    --glass-bg: hsl(0 0% 100% / 0.03);
+    --glass-border: hsl(46 50% 60% / 0.15);
+
+    --transition-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  /* Force dark luxury theme always */
+  .dark { color-scheme: dark; }
+}
+
+@layer base {
+  * { @apply border-border; }
+
+  html, body, #root { min-height: 100%; }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Inter', system-ui, sans-serif;
+    background: var(--gradient-midnight);
+    background-attachment: fixed;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: 'Cormorant Garamond', serif;
+    letter-spacing: -0.01em;
+  }
+}
+
+@layer components {
+  .glass {
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    backdrop-filter: blur(20px) saturate(140%);
+    -webkit-backdrop-filter: blur(20px) saturate(140%);
+    box-shadow: var(--shadow-glass);
+  }
+
+  .glass-strong {
+    background: hsl(0 0% 6% / 0.7);
+    border: 1px solid hsl(46 50% 60% / 0.18);
+    backdrop-filter: blur(24px) saturate(160%);
+    -webkit-backdrop-filter: blur(24px) saturate(160%);
+  }
+
+  .text-gradient-gold {
+    background: var(--gradient-gold);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .border-gold-soft { border-color: hsl(46 50% 60% / 0.25); }
+
+  .shimmer {
+    position: relative;
+    overflow: hidden;
+    background: hsl(0 0% 8%);
+  }
+  .shimmer::after {
+    content: '';
+    position: absolute; inset: 0;
+    background: var(--gradient-shimmer);
+    animation: shimmer 1.6s infinite;
+  }
+
+  .ticket-perforation {
+    background-image: radial-gradient(circle at 0 50%, transparent 8px, hsl(46 50% 60% / 0.18) 8px, hsl(46 50% 60% / 0.18) 9px, transparent 9px),
+      radial-gradient(circle at 100% 50%, transparent 8px, hsl(46 50% 60% / 0.18) 8px, hsl(46 50% 60% / 0.18) 9px, transparent 9px);
+  }
+}
+
+@keyframes shimmer {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+@keyframes float-slow {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+.animate-float { animation: float-slow 6s ease-in-out infinite; }
+
+/* Print: boarding passes */
+@media print {
+  body { background: white !important; color: black !important; }
+  .no-print { display: none !important; }
+  .print-pass { break-inside: avoid; page-break-inside: avoid; }
+}
